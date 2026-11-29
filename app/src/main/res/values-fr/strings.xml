@@ -87,4 +87,7 @@
     <string name="audio_forward">Avancer de 15 secondes</string>
     <string name="audio_speed">Vitesse %1$d sur 100</string>
     <string name="audio_repeat">Répéter le fichier</string>
+    <string name="practice_haptics">Vibrations pendant les exercices</string>
+    <string name="legacy_import_prompt">Noor importe les compteurs de progression et conserve, pour chaque verset, le relevé comportant le plus de tentatives. Votre programme de révision et vos favoris sont conservés.</string>
+    <string name="legacy_choose_csv">Choisir un fichier CSV</string>
 </resources>

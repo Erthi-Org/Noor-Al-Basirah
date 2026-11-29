@@ -87,4 +87,7 @@
     <string name="audio_forward">15 saniye ileri</string>
     <string name="audio_speed">Hız 100 üzerinden %1$d</string>
     <string name="audio_repeat">Dosyayı tekrarla</string>
+    <string name="practice_haptics">Alıştırmalarda titreşim</string>
+    <string name="legacy_import_prompt">Noor ilerleme sayaçlarını içe aktarır ve her ayet için en çok deneme içeren kaydı tutar. Tekrar takviminiz ve yer işaretleriniz korunur.</string>
+    <string name="legacy_choose_csv">CSV dosyası seç</string>
 </resources>

@@ -36,8 +36,14 @@ class AppearanceModel(app: Application) : AndroidViewModel(app) {
         private set
     var contrast by mutableStateOf(prefs.getBoolean("contrast", false))
         private set
+    var haptics by mutableStateOf(prefs.getBoolean("haptics", true))
+        private set
     fun appearance(value: String) { appearance = value; prefs.edit().putString("mode", value).apply() }
     fun contrast(value: Boolean) { contrast = value; prefs.edit().putBoolean("contrast", value).apply() }
+    fun haptics(value: Boolean) {
+        haptics = value
+        prefs.edit().putBoolean("haptics", value).apply()
+    }
 }
 
 class MainActivity : AppCompatActivity() {
@@ -65,7 +71,13 @@ class MainActivity : AppCompatActivity() {
     MaterialTheme(colorScheme = contrasted) { Surface(Modifier.fillMaxSize()) {
         val nav = rememberNavController()
         NavHost(nav, startDestination = "home") {
-            composable("home") { HomeScreen(onSettings = { nav.navigate("settings") }, onAudio = { nav.navigate("audio") }) }
+            composable("home") {
+                HomeScreen(
+                    onSettings = { nav.navigate("settings") },
+                    onAudio = { nav.navigate("audio") },
+                    hapticsEnabled = appearance.haptics,
+                )
+            }
             composable("audio") { LocalRecitationScreen(back = { nav.popBackStack() }) }
             composable("settings") { SettingsScreen(appearance, { nav.popBackStack() }) }
         }
@@ -102,15 +114,21 @@ class MainActivity : AppCompatActivity() {
                 RadioButton(model.appearance == value, null); Text(stringResource(res))
             }
         }
-        item { Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .toggleable(value = model.contrast, role = Role.Switch, onValueChange = model::contrast),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.high_contrast), Modifier.weight(1f))
-            Switch(checked = model.contrast, onCheckedChange = null)
-        } }
+        item { SettingsSwitch(stringResource(R.string.high_contrast), model.contrast, model::contrast) }
+        item { SettingsSwitch(stringResource(R.string.practice_haptics), model.haptics, model::haptics) }
         item { Text(stringResource(R.string.review_notice)); Spacer(Modifier.height(20.dp)) }
+    }
+}
+
+@Composable
+private fun SettingsSwitch(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        Text(label, Modifier.weight(1f))
+        Switch(checked = checked, onCheckedChange = null)
     }
 }

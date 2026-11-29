@@ -87,4 +87,7 @@
     <string name="audio_forward">Forward 15 seconds</string>
     <string name="audio_speed">Speed %1$d out of 100</string>
     <string name="audio_repeat">Repeat file</string>
+    <string name="practice_haptics">Practice vibration</string>
+    <string name="legacy_import_prompt">Noor imports progress counters and keeps the record with the most attempts for each verse. Your review schedule and bookmarks are preserved.</string>
+    <string name="legacy_choose_csv">Choose CSV file</string>
 </resources>

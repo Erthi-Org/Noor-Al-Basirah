@@ -87,4 +87,7 @@
     <string name="audio_forward">تقديم 15 ثانية</string>
     <string name="audio_speed">السرعة %1$d من 100</string>
     <string name="audio_repeat">تكرار الملف</string>
+    <string name="practice_haptics">الاهتزاز في التمارين</string>
+    <string name="legacy_import_prompt">يستورد نور البصيرة عدادات التقدم ويحتفظ لكل آية بالسجل ذي المحاولات الأكثر. يظل جدول المراجعة والعلامات المرجعية محفوظين.</string>
+    <string name="legacy_choose_csv">اختيار ملف CSV</string>
 </resources>

@@ -87,4 +87,7 @@
     <string name="audio_forward">15 سیکنڈ آگے</string>
     <string name="audio_speed">رفتار 100 میں سے %1$d</string>
     <string name="audio_repeat">فائل دہرائیں</string>
+    <string name="practice_haptics">مشق کے دوران وائبریشن</string>
+    <string name="legacy_import_prompt">نور پیش رفت کے اعداد درآمد کرتا ہے اور ہر آیت کے لیے سب سے زیادہ کوششوں والا ریکارڈ رکھتا ہے۔ آپ کا دہرائی کا شیڈول اور نشان زدہ آیات محفوظ رہتی ہیں۔</string>
+    <string name="legacy_choose_csv">CSV فائل منتخب کریں</string>
 </resources>

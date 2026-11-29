@@ -87,4 +87,7 @@
     <string name="audio_forward">15 Sekunden vor</string>
     <string name="audio_speed">Tempo %1$d von 100</string>
     <string name="audio_repeat">Datei wiederholen</string>
+    <string name="practice_haptics">Vibration beim Üben</string>
+    <string name="legacy_import_prompt">Noor importiert Fortschrittszähler und behält für jeden Vers den Eintrag mit den meisten Versuchen. Dein Wiederholungsplan und deine Lesezeichen bleiben erhalten.</string>
+    <string name="legacy_choose_csv">CSV-Datei auswählen</string>
 </resources>

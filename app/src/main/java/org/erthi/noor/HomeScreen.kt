@@ -29,7 +29,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nexvary.hifzai.learning.*
 import java.time.LocalDate
 
-@Composable fun HomeScreen(onSettings: () -> Unit, onAudio: () -> Unit, model: NoorModel = viewModel()) {
+@Composable fun HomeScreen(
+    onSettings: () -> Unit,
+    onAudio: () -> Unit,
+    hapticsEnabled: Boolean,
+    model: NoorModel = viewModel(),
+) {
     val state by model.state.collectAsStateWithLifecycle()
     val corpus = state.corpus
     val legacyCount by model.legacyCount.collectAsStateWithLifecycle()
@@ -41,8 +46,25 @@ import java.time.LocalDate
     var search by rememberSaveable { mutableStateOf("") }
     var selecting by rememberSaveable { mutableStateOf(false) }
     var showBookmarks by rememberSaveable { mutableStateOf(false) }
+    var confirmImport by rememberSaveable { mutableStateOf(false) }
     var license by rememberSaveable { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
+    if (confirmImport) {
+        AlertDialog(
+            onDismissRequest = { confirmImport = false },
+            title = { Text(stringResource(R.string.legacy_import)) },
+            text = { Text(stringResource(R.string.legacy_import_prompt)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmImport = false
+                    csvPicker.launch("text/*")
+                }) { Text(stringResource(R.string.legacy_choose_csv)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmImport = false }) { Text(stringResource(R.string.back)) }
+            },
+        )
+    }
     if (license) {
         var content by remember { mutableStateOf<String?>(null) }
         LaunchedEffect(Unit) { content = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -154,7 +176,10 @@ import java.time.LocalDate
                 }
             }
             item(key = "practice-actions") {
-                Button(onClick={model.nextStage();haptic.performHapticFeedback(HapticFeedbackType.LongPress)},modifier=Modifier.fillMaxWidth()) { Text(stringResource(R.string.next_stage)) }
+                Button(onClick = {
+                    model.nextStage()
+                    if (hapticsEnabled) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.next_stage)) }
                 if(session.stage!=PracticeKind.READ) {
                     Row { TextButton(onClick=model::hint) { Text(stringResource(R.string.hint)) };TextButton(onClick=model::reveal) { Text(stringResource(R.string.reveal)) } }
                     Text(stringResource(R.string.hint_count,session.hints))
@@ -163,7 +188,10 @@ import java.time.LocalDate
             item(key = "practice-grading") {
                 Text(stringResource(R.string.self_report))
                 listOf(RecallGrade.AGAIN to R.string.again, RecallGrade.HARD to R.string.hard,RecallGrade.GOOD to R.string.good,RecallGrade.EASY to R.string.easy).forEach { (grade,label) ->
-                    OutlinedButton(onClick={model.grade(grade);haptic.performHapticFeedback(HapticFeedbackType.LongPress)},
+                    OutlinedButton(onClick = {
+                        model.grade(grade)
+                        if (hapticsEnabled) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    },
                         enabled=session.stage==PracticeKind.RECALL || session.stage==PracticeKind.BRIDGE, modifier=Modifier.fillMaxWidth()) { Text(stringResource(label)) }
                 }
             }
@@ -178,7 +206,7 @@ import java.time.LocalDate
                 Button(onClick=model::dailyPractice,modifier=Modifier.fillMaxWidth()) { Text(stringResource(R.string.practice)) }
             }
             item {
-                TextButton(onClick = { csvPicker.launch("text/*") },
+                TextButton(onClick = { confirmImport = true },
                     enabled = importStatus != LegacyImportStatus.BUSY, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.legacy_import))
                 }

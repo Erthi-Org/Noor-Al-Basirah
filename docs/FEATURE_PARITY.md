@@ -7,7 +7,7 @@
 | P0-01 | Audit branches, commits, PRs and CI | Verified | Baseline and upstream references in the development log |
 | P0-02 | Engineering guide, charter, matrix, architecture, security, accessibility, tests and release checklist | Implemented | Review the linked documents against the running app |
 | P1-01 | Keep #2, #3 and #4 history on a combined branch | Verified | PR #5 merge parents and identical local/remote tree |
-| P1-02 | Run all checks against the integrated Android tree | Implemented | PR #5 workflow; retain results and graphics by tested revision |
+| P1-02 | Run all checks against the integrated Android tree | Verified | Build and API 26/35 succeeded at eb06efa in run 46207675542 |
 | P2-01 | Preserve core memorization, recall and scheduling from HifzAI | Implemented | Existing JVM suites and import manifest |
 | P2-02 | Daily goals, sessions, reports and notebook | Partial | Goal and current session exist; richer records, reports and notebook remain |
 | P2-03 | Port audio queue, playback service and range support | Partial | Local player exists; evaluate the focused upstream branches below |
@@ -26,12 +26,12 @@
 | P5-01 | Semantics, labels, selected states, focus and announcements | Partial | Compose assertions exist; extend to errors, data, audio and navigation |
 | P5-02 | Hidden answer stays absent from accessibility under recall | Implemented | 95:1 Compose test; manual TalkBack pending |
 | P5-03 | RTL/LTR, contrast, 200% text, touch targets and orientation | Partial | Locale/appearance/rotation tests exist; run the full device matrix |
-| P5-04 | Optional haptics, Switch Access and external keyboards | Partial | Haptic feedback exists; app setting and alternative input validation remain |
+| P5-04 | Optional haptics, Switch Access and external keyboards | Partial | Practice vibration setting and persistence test added; alternative input validation remains |
 | P5-05 | Blind and low-vision users complete core journeys with TalkBack | Blocked | Recruit participants and test physical Android devices |
 | P6-01 | System picker, local play/pause, seek, speed and file loop | Implemented | LocalRecitationTest covers opening, valid clip and invalid file |
 | P6-02 | Prove documented ayah ranges, loops, queues and resume | Missing | Evaluate upstream cursor, range and queue components |
 | P6-03 | Background playback, MediaSession, lock-screen controls and notifications | Missing | Adapt with lifecycle and permission checks |
-| P6-04 | Audio focus, calls, headset disconnect and release | Partial | Focus release and screen-stop handling exist; add full interruption coverage |
+| P6-04 | Audio focus, calls, headset disconnect and release | Partial | Focus, screen-stop and audio-route handling exist; add full interruption coverage |
 | P6-05 | Verify permissions and recording redistribution terms | Blocked | Individual audio rights required before bundling any recording |
 | P7-01 | Review ASR engine/model rights, checksums and NDK/JNI | Partial | Upstream evidence identified below; independent acceptance remains |
 | P7-02 | Optional offline ASR, explicit microphone use and failure handling | Missing | No microphone or model in Noor; evaluate as a separate experiment |
@@ -39,10 +39,10 @@
 | P7-04 | Separate expected text from uncertain draft transcription and verify claims | Missing | Required before an experiment can be enabled; no automatic tajweed claim |
 | P8-01 | Persist settings, bookmarks, cards, sessions and imported counters | Implemented | SharedPreferences plus private CSV with restart tests |
 | P8-02 | Reject duplicate and malformed CSV and preserve previous good data | Implemented | Bounded parser and existing rollback instrumentation |
-| P8-03 | Prevent lost updates on simultaneous legacy imports | Implemented | In-process serialization, same-directory atomic move and device regression |
+| P8-03 | Prevent lost updates on simultaneous legacy imports | Verified | In-process serialization and device regression passed on API 26/35 at eb06efa |
 | P8-04 | Versioned export, restoration and compatibility across releases | Missing | Design a versioned schema and test old and new snapshots |
 | P8-05 | Verify cancel, full storage, interrupted write and process recovery | Partial | Restart and truncated CSV covered; storage failure scenarios remain |
-| P8-06 | Clear confirmations for replacement, import and deletion | Partial | Import exists; explicit replacement and deletion workflow remain |
+| P8-06 | Clear confirmations for replacement, import and deletion | Partial | Import explains the merge before the picker; full replacement and deletion workflows remain |
 | P9-01 | Reading, ayah selection, search, practice, review and bookmarks | Partial | Core UI exists; complete dedicated reading and review flows |
 | P9-02 | Player, progress, goals, privacy, accessibility, help and source screens | Partial | Playback and goal controls exist; dedicated progress and help views remain |
 | P9-03 | Loading/error/empty states and four appearance modes | Partial | Core loading/error and appearance controls exist; verify all screen states |
@@ -63,10 +63,10 @@
 | P14-03 | Validate distribution rights for third-party audio and models | Blocked | Separate rights and evidence for proposed assets |
 | P15-01 | Assemble source registry, visual evidence and scholarly review scope | Partial | Sources and digests recorded; complete reviewed package and open observations |
 | P15-02 | Validate text, marks, Basmala, practice and recitation with specialists | Blocked | Requires independent human scholarly review |
-| P16-01 | Arabic/English user, TalkBack, learning, audio and data guides | Partial | Arabic device guide and technical accessibility plan exist; complete user guides |
+| P16-01 | Arabic/English user, TalkBack, learning, audio and data guides | Partial | Arabic and English user guides and TalkBack testing plan exist; extend alongside new features |
 | P16-02 | Developer, build, test, contribution, privacy and rights documentation | Partial | Core documents exist; complete bilingual coverage |
-| P17-01 | Real emulator screenshots tied to commit and CI | Implemented | Existing settings and recitation capture in Android instrumentation |
-| P17-02 | Light/dark, Arabic/English, other locales, 200% and compact screen coverage | Partial | Extend screenshot runs and retain images per configuration |
+| P17-01 | Real emulator screenshots tied to commit and CI | Verified | Instrumentation includes reading, recall, settings and recitation capture on API 26/35 |
+| P17-02 | Light/dark, Arabic/English, other locales, 200% and compact screen coverage | Partial | Arabic/English light/dark settings capture added; 200% text and more layouts remain |
 | P18-01 | Publish integration commit and open a reviewable PR | Verified | PR #5 and fetched Git history |
 | P18-02 | Confirm each reviewed commit’s CI and keep development log current | Implemented | Use PR #5 checks and development log |
 | P19-01 | Reproducible release candidate, APK/AAB, SBOM, digests and release notes | Blocked | Production packaging gate; Debug build for verification |

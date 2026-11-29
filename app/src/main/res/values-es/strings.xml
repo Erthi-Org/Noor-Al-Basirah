@@ -87,4 +87,7 @@
     <string name="audio_forward">Avanzar 15 segundos</string>
     <string name="audio_speed">Velocidad %1$d de 100</string>
     <string name="audio_repeat">Repetir archivo</string>
+    <string name="practice_haptics">Vibración durante los ejercicios</string>
+    <string name="legacy_import_prompt">Noor importa los contadores de progreso y conserva el registro con más intentos para cada aleya. Se mantienen el calendario de repaso y los marcadores.</string>
+    <string name="legacy_choose_csv">Elegir archivo CSV</string>
 </resources>

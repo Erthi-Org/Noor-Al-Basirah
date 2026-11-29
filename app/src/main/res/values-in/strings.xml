@@ -87,4 +87,7 @@
     <string name="audio_forward">Maju 15 detik</string>
     <string name="audio_speed">Kecepatan %1$d dari 100</string>
     <string name="audio_repeat">Ulangi berkas</string>
+    <string name="practice_haptics">Getaran saat latihan</string>
+    <string name="legacy_import_prompt">Noor mengimpor penghitung kemajuan dan menyimpan catatan dengan jumlah percobaan terbanyak untuk setiap ayat. Jadwal murajaah dan penanda Anda tetap tersimpan.</string>
+    <string name="legacy_choose_csv">Pilih file CSV</string>
 </resources>

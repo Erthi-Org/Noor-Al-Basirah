@@ -110,7 +110,7 @@ import java.time.LocalDate
                     }
                 }
             }
-            item {
+            item(key = "verse-location") {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text(stringResource(R.string.verse_address, session.chapter, session.ayah),
                         modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
@@ -129,7 +129,7 @@ import java.time.LocalDate
                         modifier = Modifier.weight(1f)) { Text(stringResource(R.string.next)) }
                 }
             }
-            item {
+            item(key = "practice-passage") {
                 val stageRes=when(session.stage) {
                     PracticeKind.READ->R.string.stage_read; PracticeKind.MASK_LIGHT->R.string.stage_light
                     PracticeKind.MASK_HEAVY->R.string.stage_heavy;PracticeKind.RECALL->R.string.stage_recall;PracticeKind.BRIDGE->R.string.stage_bridge
@@ -153,14 +153,14 @@ import java.time.LocalDate
                     }
                 }
             }
-            item {
+            item(key = "practice-actions") {
                 Button(onClick={model.nextStage();haptic.performHapticFeedback(HapticFeedbackType.LongPress)},modifier=Modifier.fillMaxWidth()) { Text(stringResource(R.string.next_stage)) }
                 if(session.stage!=PracticeKind.READ) {
                     Row { TextButton(onClick=model::hint) { Text(stringResource(R.string.hint)) };TextButton(onClick=model::reveal) { Text(stringResource(R.string.reveal)) } }
                     Text(stringResource(R.string.hint_count,session.hints))
                 }
             }
-            item {
+            item(key = "practice-grading") {
                 Text(stringResource(R.string.self_report))
                 listOf(RecallGrade.AGAIN to R.string.again, RecallGrade.HARD to R.string.hard,RecallGrade.GOOD to R.string.good,RecallGrade.EASY to R.string.easy).forEach { (grade,label) ->
                     OutlinedButton(onClick={model.grade(grade);haptic.performHapticFeedback(HapticFeedbackType.LongPress)},

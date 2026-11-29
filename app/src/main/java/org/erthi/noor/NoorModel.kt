@@ -20,6 +20,10 @@ import java.time.LocalDate
 
 /** Source loading and persistence are kept outside composables. */
 class NoorRepository(app: Application) {
+    private companion object {
+        val legacyImportLock = Any()
+    }
+
     private val prefs = app.getSharedPreferences("noor-learning-v1", 0)
     fun loadCorpus() = QuranCorpus.load(app)
     private val app = app
@@ -29,24 +33,26 @@ class NoorRepository(app: Application) {
         val imported = app.contentResolver.openInputStream(uri)?.use {
             LegacyProgressCsv.read(it, isVerse)
         } ?: throw IOException("Could not open progress document")
-        val previous = if (file.exists()) file.inputStream().use {
-            LegacyProgressCsv.read(it, isVerse)
-        } else emptyMap()
-        val merged = LegacyProgressCsv.merge(previous, imported)
-        if (merged != previous) {
-            val pending = File.createTempFile("legacy-progress-", ".tmp", app.cacheDir)
-            try {
-                FileOutputStream(pending).use {
-                    it.write(LegacyProgressCsv.encode(merged))
-                    it.fd.sync()
+        return synchronized(legacyImportLock) {
+            val previous = if (file.exists()) file.inputStream().use {
+                LegacyProgressCsv.read(it, isVerse)
+            } else emptyMap()
+            val merged = LegacyProgressCsv.merge(previous, imported)
+            if (merged != previous) {
+                val pending = File.createTempFile("legacy-progress-", ".tmp", app.filesDir)
+                try {
+                    FileOutputStream(pending).use {
+                        it.write(LegacyProgressCsv.encode(merged))
+                        it.fd.sync()
+                    }
+                    Files.move(pending.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE,
+                        StandardCopyOption.REPLACE_EXISTING)
+                } finally {
+                    pending.delete()
                 }
-                Files.move(pending.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE,
-                    StandardCopyOption.REPLACE_EXISTING)
-            } finally {
-                pending.delete()
             }
+            imported.count { (id, _) -> merged[id] != previous[id] }
         }
-        return imported.count { (id, _) -> merged[id] != previous[id] }
     }
 
     internal fun legacyVerseCount(corpus: QuranCorpus): Int {

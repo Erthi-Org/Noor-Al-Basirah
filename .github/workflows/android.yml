@@ -85,15 +85,15 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            adb shell mkdir -p /data/local/tmp/erthi-screenshots
-            gradle :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notClass=org.erthi.noor.ProcessRestartTest --no-daemon --stacktrace
-            bash tools/check_process_restart.sh
-            adb pull /data/local/tmp/erthi-screenshots screenshots || echo "::warning::Optional emulator screenshots could not be collected"
+            bash tools/run_emulator_checks.sh
       - name: Check optional screenshot evidence
         if: always()
         run: |
           for locale in en ur de ar; do
             test -s "screenshots/settings-$locale.png" || echo "::warning::Missing settings screenshot for $locale"
+          done
+          for screen in local-recitation reading-95-1 recall-95-1; do
+            test -s "screenshots/$screen.png" || echo "::warning::Missing screenshot for $screen"
           done
       - uses: actions/upload-artifact@v4
         if: always()

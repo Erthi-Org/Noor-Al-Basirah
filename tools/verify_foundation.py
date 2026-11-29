@@ -21,23 +21,39 @@ for f in r.rglob('*'):
  assert f.suffix not in {'.jks','.keystore','.p12','.pfx'},f
  if f.suffix in {'.kt','.xml','.yml','.json','.md','.properties'}:
   assert '-----BEGIN PRIVATE KEY-----' not in f.read_text(),f
-registry=json.loads((r/'docs/CONTENT_REGISTRY.json').read_text())
-for e in registry['entries']:
- assert all(e.get(k) for k in ['source','license','version','sha256','review_status'])
- assert e['review_status'] in ['pending','approved']
-if (r/'docs/upstream/IMPORT_MANIFEST.json').exists():
- imp=json.loads((r/'docs/upstream/IMPORT_MANIFEST.json').read_text())
- archive=r/'docs/upstream'/imp['archive']
- if archive.exists():
-  assert hashlib.sha256(archive.read_bytes()).hexdigest()==imp['archive_sha256']
- for e in imp['files']:
-  assert hashlib.sha256((r/e['destination_path']).read_bytes()).hexdigest()==e['sha256'],e['destination_path']
- corpus=(r/'app/src/main/assets/quran/uthmani-v1.1.txt').read_bytes()
- assert hashlib.sha256(corpus).hexdigest()=='6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f'
- records=[line for line in corpus.decode().splitlines() if line and not line.startswith('#')]
- assert len(records)==6236
- assert len(set(x.split('|')[0] for x in records))==114
- assert b'CHANGING IT IS NOT ALLOWED' in corpus
- assert 'Copyright (c) 2026 NEXVARY' in (r/'docs/upstream/HIFZAI-MIT.txt').read_text()
- print('Migrated file digests, 6236 canonical records and license notices: PASS')
-print('Eight locale sets, format arguments, privacy manifest, content registry and credential guards: PASS')
+registry = json.loads((r / 'docs/CONTENT_REGISTRY.json').read_text())
+for entry in registry['entries']:
+    assert all(entry.get(key) for key in ['source', 'license', 'version', 'sha256', 'review_status'])
+    assert entry['review_status'] in ['pending', 'approved']
+    assert hashlib.sha256((r / entry['path']).read_bytes()).hexdigest() == entry['sha256'], entry['path']
+
+imp = json.loads((r / 'docs/upstream/IMPORT_MANIFEST.json').read_text())
+archive = r / 'docs/upstream' / imp['archive']
+if archive.exists():
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == imp['archive_sha256']
+for entry in imp['files']:
+    assert hashlib.sha256((r / entry['destination_path']).read_bytes()).hexdigest() == entry['sha256'], entry['destination_path']
+
+quran = r / 'app/src/main/assets/quran'
+corpus = (quran / 'uthmani-v1.1.txt').read_bytes()
+assert hashlib.sha256(corpus).hexdigest() == '6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f'
+records = []
+for line in corpus.decode('utf-8').splitlines():
+    if line and not line.startswith('#'):
+        surah, ayah, verse = line.split('|', 2)
+        assert verse.strip(), (surah, ayah)
+        records.append((int(surah), int(ayah)))
+
+metadata = [line.split('|', 2) for line in (quran / 'surah-metadata.txt').read_text(encoding='utf-8').splitlines()]
+assert [int(surah) for surah, _, _ in metadata] == list(range(1, 115))
+expected_order = [
+    (int(surah), ayah)
+    for surah, _, count in metadata
+    for ayah in range(1, int(count) + 1)
+]
+assert len(records) == 6236
+assert records == expected_order, 'Ayah order or numbering differs from the pinned surah metadata'
+assert b'CHANGING IT IS NOT ALLOWED' in corpus
+assert 'Copyright (c) 2026 NEXVARY' in (r / 'docs/upstream/HIFZAI-MIT.txt').read_text()
+print('Registered assets, migrated file digests, 6236 ordered Quran records and license notices: PASS')
+print('Eight locale sets, format arguments, privacy manifest, content registry and key guards: PASS')

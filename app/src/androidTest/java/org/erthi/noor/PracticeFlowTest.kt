@@ -3,6 +3,7 @@ package org.erthi.noor
 import androidx.appcompat.app.AppCompatDelegate
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import android.os.ParcelFileDescriptor
 import androidx.compose.ui.test.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -22,6 +23,22 @@ class PracticeFlowTest {
     private fun click(label: String) {
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(label))
         rule.onNodeWithText(label).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick) { it() }
+    }
+
+    private fun enterRecall(repo: NoorRepository) {
+        val nextStage = rule.activity.getString(R.string.next_stage)
+        for (stage in listOf(PracticeKind.MASK_LIGHT, PracticeKind.MASK_HEAVY, PracticeKind.RECALL)) {
+            click(nextStage)
+            rule.waitUntil(10_000) { repo.session().stage == stage }
+        }
+    }
+
+    private fun captureScreenshot(name: String) {
+        runCatching {
+            val output = InstrumentationRegistry.getInstrumentation().uiAutomation
+                .executeShellCommand("screencap -p /data/local/tmp/erthi-screenshots/$name.png")
+            ParcelFileDescriptor.AutoCloseInputStream(output).use { it.readBytes() }
+        }.onFailure { android.util.Log.w("ErthiUiTest", "Screenshot capture failed", it) }
     }
 
     @Test fun openingIsSeparateInReadingAndExcludedFromRecall() {
@@ -45,14 +62,18 @@ class PracticeFlowTest {
         rule.onNodeWithText(opening).assertIsDisplayed()
         rule.onNodeWithText(presentation.ayahText).assertExists()
         rule.onNodeWithText(verse.text).assertDoesNotExist()
+        captureScreenshot("reading-95-1")
 
-        val nextStage = rule.activity.getString(R.string.next_stage)
-        repeat(3) { click(nextStage) }
+        enterRecall(repo)
         val masked = VerseMask.display(presentation.ayahText, RecallLadder.concealment(PracticeKind.RECALL), verse.id)
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(masked))
         rule.onNodeWithText(masked).assertIsDisplayed()
         rule.onNodeWithText(opening).assertDoesNotExist()
         rule.onNodeWithText(presentation.ayahText).assertDoesNotExist()
+        rule.onNodeWithText(presentation.ayahText, useUnmergedTree = true).assertDoesNotExist()
+        rule.onNodeWithContentDescription(presentation.ayahText, substring = true, useUnmergedTree = true)
+            .assertDoesNotExist()
+        captureScreenshot("recall-95-1")
         click(rule.activity.getString(R.string.reveal))
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(presentation.ayahText))
         rule.onNodeWithText(presentation.ayahText).assertIsDisplayed()
@@ -72,16 +93,15 @@ class PracticeFlowTest {
         click(rule.activity.getString(R.string.verse_address, 112, 2))
         rule.waitUntil(10000) { repo.session().chapter == 112 && repo.session().ayah == 2 }
 
-        val nextStage = rule.activity.getString(R.string.next_stage)
-        repeat(3) { click(nextStage) }
+        enterRecall(repo)
         click(rule.activity.getString(R.string.again))
         rule.waitUntil(10000) { repo.cards()[112002]?.intervalDays == 0 }
-        repeat(3) { click(nextStage) }
+        enterRecall(repo)
         click(rule.activity.getString(R.string.good))
         rule.waitUntil(10000) { repo.cards()[112002]?.intervalDays == 1 }
         val scheduled = repo.cards().getValue(112002)
         assertEquals(LocalDate.now().toEpochDay() + 1, scheduled.dueEpochDay)
-        click(nextStage)
+        click(rule.activity.getString(R.string.next_stage))
         rule.waitUntil(10000) { repo.session().stage == PracticeKind.MASK_LIGHT }
         val session = repo.session()
         val previousLocales = AppCompatDelegate.getApplicationLocales()

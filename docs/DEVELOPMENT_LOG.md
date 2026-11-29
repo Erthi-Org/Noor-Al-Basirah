@@ -19,3 +19,10 @@
 ## Resumption
 
 Check the head of PR #5 and its workflow results for the build, Lint, JVM tests, API 26/35, force-stop recovery and screenshots. Fix any failing checks before expanding portability and background recitation. Track human scholarly, accessibility and translation review against the matching build.
+
+## 2026-11-29 — Integrated evidence and sequential reading
+
+- Verified that the three source PR heads are ancestors of integration head `d69efad`. At that head, CI reports 30 JVM tests, 11 connected tests plus a separate restart scenario on each of API 26 and 35, and Lint with 0 errors and 42 warnings.
+- Compared the complete pinned Quran asset byte-for-byte against the official Tanzil Uthmani 1.1 download. Source and packaged Quran digests match; the source gate verifies 6,236 ordered addresses.
+- Enabled cross-surah navigation in reading. Local JUnit execution passed all 32 tests, including sequence checks in both directions and practice boundaries. Android acceptance for the change depends on this commit's CI.
+- Audited the HifzAI source at `ceb2e79`: the learning core is present in Noor; range/partition practice, learning-period trends, personal notes and full export are incomplete. The upstream teacher notebook contains student and guardian records that require a product/privacy redesign before adoption. The upstream recitation queue/service relies on a catalog and per-recording rights. The offline ASR experiment references a 77,691,713-byte Whisper model and needs independent model rights, Arabic Quran accuracy and ARM64 acceptance. The MIT notice remains packaged.

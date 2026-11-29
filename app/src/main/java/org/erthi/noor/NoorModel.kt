@@ -181,7 +181,11 @@ class NoorModel(app: Application) : AndroidViewModel(app) {
         s.copy(bookmarks = if (id in s.bookmarks) s.bookmarks - id else s.bookmarks + id)
     }
 
-    fun move(delta: Int) { val s=_state.value; select(s.session.chapter,s.session.ayah+delta) }
+    fun move(direction: VerseDirection) {
+        val state = _state.value
+        val destination = state.corpus?.adjacentVerse(state.session, direction) ?: return
+        select(destination.chapter, destination.verse)
+    }
     fun target(value: Int) = update { it.copy(target=value.coerceIn(1,20)) }
     fun nextStage() = update { it.copy(session=it.session.changeStage(RecallLadder.next(it.session.stage))) }
     fun reveal() = update { it.copy(session=it.session.copy(exposed=true)) }

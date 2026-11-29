@@ -144,10 +144,11 @@ import java.time.LocalDate
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { model.move(-1) }, enabled = session.ayah > 1,
+                    OutlinedButton(onClick = { model.move(VerseDirection.PREVIOUS) },
+                        enabled = corpus.adjacentVerse(session, VerseDirection.PREVIOUS) != null,
                         modifier = Modifier.weight(1f)) { Text(stringResource(R.string.previous)) }
-                    OutlinedButton(onClick = { model.move(1) },
-                        enabled = session.ayah < corpus.info(session.chapter).ayahCount,
+                    OutlinedButton(onClick = { model.move(VerseDirection.NEXT) },
+                        enabled = corpus.adjacentVerse(session, VerseDirection.NEXT) != null,
                         modifier = Modifier.weight(1f)) { Text(stringResource(R.string.next)) }
                 }
             }

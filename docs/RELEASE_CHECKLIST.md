@@ -20,3 +20,5 @@ Debug is only for technical testing and is signed with a disposable Debug certif
 - [ ] Assemble the scholarly review package with registry, source fingerprints, screenshots and human review status.
 - [ ] Confirm the authorized production signing identity, then verify the signed APK/AAB and publish their SHA-256 with installation, upgrade and recovery instructions.
 - [ ] Record explicit owner publication approval.
+
+See [release gates and current evidence](RELEASE_GATES.md).

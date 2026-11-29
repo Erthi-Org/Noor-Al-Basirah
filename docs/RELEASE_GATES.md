@@ -13,4 +13,12 @@ The [integration run](https://github.com/Erthi-Org/Noor-Al-Basirah/actions/runs/
 | G-07 | Physical-device performance | Startup, PSS, CPU, battery, ANR and long audio sessions on low-end ARM devices | Blocked pending devices |
 | G-08 | Production signing and publication | Owner approval, approved signing identity, signed APK/AAB and checksums | Blocked pending upstream gates and owner approval |
 
-The baseline Debug certificate SHA-256 is `7452aaa7831c9b32d0dbe641443e6fa9ed36db3a0f5738ad226affba03c7630d`. Compare this with each predecessor using `apksigner verify --print-certs`. For matching identities, exercise `adb install -r` with seeded data and verify it persists. For incompatible identities, validate a supported export/restore path before removing any installation with user data.
+Debug certificate SHA-256 fingerprints verified with `apksigner verify --print-certs` on the archived APKs:
+
+| Revision | Fingerprint |
+| --- | --- |
+| `82dd634` | `29b41a88aa08846c7e17d8aa5b7429f3bc3de79c49b909d222c1526d079390ef` |
+| `eb06efa` | `1972c89ddac11439643ebf17cdbe9f0b413151a120bb2e345a3ed97d5a1c02c1` |
+| `d69efad` | `7452aaa7831c9b32d0dbe641443e6fa9ed36db3a0f5738ad226affba03c7630d` |
+
+These three APKs use different signing identities. Approve one dedicated test identity and keep its key in controlled storage for future test builds. For matching identities, exercise `adb install -r` with seeded data and verify it persists. For incompatible identities, validate a supported export/restore path before removing any installation with user data.

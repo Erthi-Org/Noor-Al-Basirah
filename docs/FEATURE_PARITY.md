@@ -59,7 +59,7 @@
 | P13-01 | JVM, Lint, corpus, Compose, instrumentation and process restart | Implemented | Workflow runs each class of existing checks |
 | P13-02 | Broader offline, storage, security, locale and performance regressions | Partial | Extend acceptance to test plan cases |
 | P14-01 | Preserve Apache-2.0, MIT, Tanzil and OFL attribution | Verified | Source files, notice, digests and pinned assets pass local checks |
-| P14-02 | Verify every external dependency and produce an SBOM | Partial | Runtime inventory exists; strict Gradle verification and SBOM remain |
+| P14-02 | Verify every external dependency and produce an SBOM | Partial | CycloneDX Debug runtime SBOM and artifact inventory; independently pinned Gradle verification remains |
 | P14-03 | Validate distribution rights for third-party audio and models | Blocked | Separate rights and evidence for proposed assets |
 | P15-01 | Assemble source registry, visual evidence and scholarly review scope | Partial | Sources and digests recorded; complete reviewed package and open observations |
 | P15-02 | Validate text, marks, Basmala, practice and recitation with specialists | Blocked | Requires independent human scholarly review |

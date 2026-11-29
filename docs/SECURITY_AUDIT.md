@@ -9,6 +9,6 @@
 | Recitation input | Uses a system-selected document descriptor. No recordings are bundled. | Source review and existing invalid-file instrumentation |
 | ASR | Baseline packages no microphone permission or ASR model. | APK gate and source review |
 
-The CI dependency inventory supplies resolved artifact digests. Independent digest validation, a dependency vulnerability scan, merged-manifest component review, history-wide secret scanning and Work Profile acceptance remain open. See [release gates](RELEASE_GATES.md).
+CI generates a CycloneDX Debug runtime SBOM with resolved artifact digests. Its license-policy values reflect the build allowlist. The content registry and notices cover bundled assets separately. Independent digest validation, a dependency vulnerability scan, merged-manifest component review, history-wide secret scanning and Work Profile acceptance remain open. See [release gates](RELEASE_GATES.md).
 
 Baseline APK SHA-256 is `35f1c13c5b0491d73cd7bb89e11188a5bfbc53e2b762bdb436fbf747133d9dd6` (17,636,252 bytes). [CI evidence](https://github.com/Erthi-Org/Noor-Al-Basirah/actions/runs/46208154656)
